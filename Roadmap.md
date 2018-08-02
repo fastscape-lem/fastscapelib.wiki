@@ -8,8 +8,9 @@ The following features are planned for the firsts two releases of fastscapelib:
 
 The features below will probably be added later:
 
-- add Fortran bindings
+- add Fortran bindings (which probably means adding a C interface as well)
 - add helper functions for generating initial topographies
 - add support for multiple flow directions
 - add options for dealing with erosion under the water level
 - add flexure
+- maybe speed-up some algorithms using SIMD instructions (maybe [xsimd](https://github.com/QuantStack/xsimd) would be useful here)
