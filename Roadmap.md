@@ -16,3 +16,4 @@ The features below will probably be added later:
 - maybe speed-up some algorithms using SIMD instructions (maybe [xsimd](https://github.com/QuantStack/xsimd) would be useful here)
 - add wrappers for some features of [LSDTopotools](https://github.com/LSDtopotools/LSDTT_public)
 - Improving Python package building (using [scikit-build](https://github.com/scikit-build/scikit-build))?
+- parallel/distributed friendly way of flow tree traversal (like in [quagmire](https://github.com/University-of-Melbourne-Geodynamics/quagmire)
