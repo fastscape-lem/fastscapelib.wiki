@@ -14,3 +14,4 @@ The features below will probably be added later:
 - add options for dealing with erosion under the water level
 - add flexure
 - maybe speed-up some algorithms using SIMD instructions (maybe [xsimd](https://github.com/QuantStack/xsimd) would be useful here)
+- add wrappers for some features of [LSDTopotools](https://github.com/LSDtopotools/LSDTT_public)
