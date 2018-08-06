@@ -14,6 +14,7 @@ The features below will probably be added later:
 - add support for multiple flow directions
 - add options for dealing with erosion under the water level
 - add flexure
+- add sediment transport and deposition
 - maybe speed-up some algorithms using SIMD instructions (maybe [xsimd](https://github.com/QuantStack/xsimd) would be useful here)
 - add wrappers for some features of [LSDTopotools](https://github.com/LSDtopotools/LSDTT_public)
 - Improving Python package building (using [scikit-build](https://github.com/scikit-build/scikit-build))?
