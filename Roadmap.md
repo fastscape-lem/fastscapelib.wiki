@@ -20,3 +20,4 @@ The features below will probably be added later:
 - Improving Python package building (using [scikit-build](https://github.com/scikit-build/scikit-build))?
 - parallel/distributed friendly way of flow tree traversal (like in [quagmire](https://github.com/University-of-Melbourne-Geodynamics/quagmire))
 - Add non-local transport (fractional diffusion): see [Tadjeran and Meerschaert, 2007](https://www.stt.msu.edu/users/mcubed/ADICN.pdf)
+- Add MATLAB bindings (ask Wolfgang)
