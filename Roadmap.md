@@ -9,6 +9,7 @@ The following features are planned for the firsts two releases of fastscapelib:
 
 The features below will probably be added later:
 
+- enhance documentation (add section on algorithm description and illustration)
 - add Fortran bindings (which probably means adding a C interface as well, see some refs [here](https://github.com/constantinpape/z5/issues/68))
 - add helper functions for generating initial topographies
 - add support for multiple flow directions
