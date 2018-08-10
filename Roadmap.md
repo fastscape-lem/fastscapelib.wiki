@@ -6,6 +6,7 @@ The following features are planned for the firsts two releases of fastscapelib:
 - create a `BasinGraph` class (used for sink resolving and maybe more)
 - add support for different boundary conditions (maybe in its own class: structure with categorical arrays / one-hot encoding + helper functions)
 - add wrappers for some functions of the richdem library
+- setup windows CI (appveyor)
 
 The features below will probably be added later:
 
