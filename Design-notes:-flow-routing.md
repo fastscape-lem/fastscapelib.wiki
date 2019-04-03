@@ -1,5 +1,3 @@
-# Design notes on flow routing
-
 ## Goals
 
 There are many ways to compute flow routing from digital elevation data.  Each algorithm differs by:
