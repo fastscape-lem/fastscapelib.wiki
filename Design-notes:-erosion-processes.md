@@ -1,5 +1,3 @@
-# Design notes on erosion processes
-
 All (almost all?) modeled erosion processes take as input topographic elevation and compute as output erosion rates integrated over a finite time step. A C++ idiomatic API might be here to use the same function and overload it for each process. The parameters of erosion laws would be defined in their own structures.
 
 Examples for bedrock channel (stream power) erosion and hillslope (diffusion) erosion processes:
