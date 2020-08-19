@@ -2,7 +2,7 @@ Some preliminary notes about Fastscapelib goals and design.
 
 ## Feature parity with fastscapelib-fortran
 
-This library is meant to replace (drop-in) [fastscapelib-fortran](https://github.com/fastscape-lem/fastscapelib-fortran) as a dependency of [fastscape](https://github.com/fastscape-lem/fastscape). It is therefore important that all algorithms implemented in fastscapelib-fortran be also available here:
+This library is meant to eventually replace (drop-in) [fastscapelib-fortran](https://github.com/fastscape-lem/fastscapelib-fortran) as a dependency of [fastscape](https://github.com/fastscape-lem/fastscape). It is therefore important that all algorithms implemented in fastscapelib-fortran be also available here:
 
 - flow routing
   - single and multiple directions flow routing
