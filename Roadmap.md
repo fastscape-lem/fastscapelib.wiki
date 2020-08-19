@@ -91,3 +91,7 @@ Nice to have:
 - Julia interface (landscape evolution modelling in Julia)
 - C/Fortran interface (coupling with existing geodynamic models)
 - Matlab? Reusing Fastscapelib in [Topotoolbox](https://topotoolbox.wordpress.com/)
+
+## Test / Benchmark suite
+
+Unit tests + benchmarks.
