@@ -1,25 +1,93 @@
-The following features are planned for the firsts two releases of fastscapelib:
+Some preliminary notes about Fastscapelib goals and design.
 
-- add hillslope erosion by linear diffusion (support both spatially constant and variable coefficient)
-- support spatially variable stream-power-law coefficient
-- create a `FlowGraph` class for all flow-related things (e.g., compute flow receivers/donors, flow graph traversal, accumulation of quantities along flow paths, sink resolving, etc.)
-- create a `BasinGraph` class (used for sink resolving and maybe more)
-- add support for different boundary conditions (maybe in its own class: structure with categorical arrays / one-hot encoding + helper functions)
-- add wrappers for some functions of the richdem library
-- setup windows CI (appveyor)
+## Feature parity with fastscapelib-fortran
 
-The features below will probably be added later:
+This library is meant to replace (drop-in) [fastscapelib-fortran](https://github.com/fastscape-lem/fastscapelib-fortran) as a dependency of [fastscape](https://github.com/fastscape-lem/fastscape). It is therefore important that all algorithms implemented in fastscapelib-fortran be also available here:
 
-- enhance documentation (add section on algorithm description and illustration)
-- add Fortran bindings (which probably means adding a C interface as well, see some refs [here](https://github.com/constantinpape/z5/issues/68))
-- add helper functions for generating initial topographies
-- add support for multiple flow directions
-- add options for dealing with erosion under the water level
-- add flexure
-- add sediment transport and deposition
-- maybe speed-up some algorithms using SIMD instructions (maybe [xsimd](https://github.com/QuantStack/xsimd) would be useful here)
-- add wrappers for some features of [LSDTopotools](https://github.com/LSDtopotools/LSDTT_public)
-- Improving Python package building (using [scikit-build](https://github.com/scikit-build/scikit-build))?
-- parallel/distributed friendly way of flow tree traversal (like in [quagmire](https://github.com/University-of-Melbourne-Geodynamics/quagmire))
-- Add non-local transport (fractional diffusion): see [Tadjeran and Meerschaert, 2007](https://www.stt.msu.edu/users/mcubed/ADICN.pdf)
-- Add MATLAB bindings (ask Wolfgang)
+- flow routing
+  - single and multiple directions flow routing
+  - handle periodic boundary conditions
+- closed depressions resolving
+  - using basin-graph based method described in [Cordonnier et. al. 2019](https://esurf.copernicus.org/articles/7/549/2019/)
+- linear diffusion
+  - 2-d ADI scheme (no special treatment of boundaries)
+  - spatially variable diffusivity coefficient
+- channel erosion/transport by stream power law (SPL)
+  - basic scheme, purely erosive
+  - updated SPL with transport term described in [Yuan et. al. 2019a](https://doi.org/10.1029/2018JF004867)
+  - spatially variable diffusivity coefficient
+- marine transport/deposition described in [Yuan et. al. 2019b](https://doi.org/10.1016/j.epsl.2019.115728)
+- 2-d horizontal rock advection
+- 2-d flexure
+
+## Flexible grids
+
+Fastscapelib would have built-in support for various model grids:
+
+- 1-d profile (e.g., for modelling hillslope cross-section or channel longitudinal profile)
+- 2-d raster (uniform, rectangular grid)
+- 2-d unstructured mesh
+
+All grids would provide a common interface / abstraction for:
+
+- very efficient iteration over grid node neighbors
+  - follow periodic boundary conditions (if any)
+  - additional options possible for some cases, e.g., raster-grid connectivity (i.e., 4 vs. 8 neighbors)
+- iterating over grid nodes, skipping ghost nodes (nan value)
+  - useful for the cases where one wants to model a domain with a complex shape (e.g., a single river catchment) using a simple grid (e.g., 2-d raster).
+
+More grids (e.g., hex-grid) could be added later, or in third-party libraries.
+
+See the implementation started in https://github.com/fastscape-lem/fastscapelib/pull/42  (WIP!)
+
+## Flow graph
+
+A graph of water and/or sediment flow connects flow donor node(s) to flow receiver node(s). This graph is acyclic and directed. It can be superimposed on any model grid.
+
+Interface / abstraction for:
+
+- building and/or updating based on an input terrain topography
+- access to graph data (different structures)
+  - adjacency matrix (sparse)
+  - adjacency list (or fixed size donors/receivers arrays)
+- get derived data
+  - outlet/source nodes
+  - river basin ids
+  - sink/pit ids 
+- graph traversal iterators
+   - DFS or BFS
+   - from outlets in the upstream direction
+   - from one given node in the upstream or downstream direction
+- flow accumulation (i.e., accumulate any quantity given on grid nodes -- grid cell area, rainfall, runoff, sediment mass, etc. -- from upstream to downstream)
+
+Flexible implementation:
+
+- pluggable flow router (e.g., single vs. multiple flow directions, sparse-algebra vs explicit traversal)
+- pluggable sink resolver (e.g., priority flood algorithm, basin-graph based method)
+
+See https://github.com/fastscape-lem/fastscapelib/wiki/Design-notes:-flow-routing
+
+## Basin graph
+
+Mainly used for flow path enforcement with the method described in [Cordonnier et. al. 2019](https://esurf.copernicus.org/articles/7/549/2019/).
+
+## Erosion / deposition processes
+
+Those processes take some input topography, some parameters, a time step duration (+ other, optional fields) and update in-place the topography or return some erosion/deposition field (change in elevation).
+
+Fastscapelib should provide a consistent API or framework for implementing it (either class-based or function-based).
+
+Fastscapelib should also provide some abstraction layers for processes that reuse very similar numerical schemes (e.g., channel erosion/transport using the modified SPL and marine transport/deposition).
+
+See https://github.com/fastscape-lem/fastscapelib/wiki/Design-notes:-erosion-processes
+
+## Public API, bindings
+
+- Idiomatic, full-featured C++ interface
+- Idiomatic, advanced Python interface
+
+Nice to have:
+
+- Julia interface (landscape evolution modelling in Julia)
+- C/Fortran interface (coupling with existing geodynamic models)
+- Matlab? Reusing Fastscapelib in [Topotoolbox](https://topotoolbox.wordpress.com/)
