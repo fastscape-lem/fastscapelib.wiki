@@ -64,6 +64,7 @@ Flexible implementation:
 
 - pluggable flow router (e.g., single vs. multiple flow directions, sparse-algebra vs explicit traversal)
 - pluggable sink resolver (e.g., priority flood algorithm, basin-graph based method)
+- sequential vs. parallel implementations (both have pro and cons, depending on use cases)
 
 See https://github.com/fastscape-lem/fastscapelib/wiki/Design-notes:-flow-routing
 
