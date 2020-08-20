@@ -32,7 +32,7 @@ All grids would provide a common interface / abstraction for:
 
 - setting/getting status at nodes (e.g., core, fixed-value, fixed-gradient, periodic, etc.)
   - useful so that processes can properly handle domain boundary conditions
-  - additionally, some grids may have specific methods for convenience (e.g., set border status for 2-d raster grid) 
+  - additionally, some grids may have specific methods for convenience (e.g., set top/bottom/left/right border status for 2-d raster grid) 
 - very efficient iteration over grid node neighbors
   - follow periodic boundary conditions (if any)
   - additional options possible for some cases, e.g., raster-grid connectivity (i.e., 4 vs. 8 neighbors)
