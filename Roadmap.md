@@ -31,7 +31,7 @@ Fastscapelib would have built-in support for various model grids:
 All grids would provide a common interface / abstraction for:
 
 - setting/getting status at nodes (e.g., core, fixed-value, fixed-gradient, periodic, etc.)
-  - useful so that processes can properly handle domain boundary conditions
+  - useful so that model processes (tectonic, erosion, etc.) can properly handle domain boundary conditions following their needs/constraints
   - additionally, some grids may have specific methods for convenience (e.g., set top/bottom/left/right border status for 2-d raster grid) 
 - very efficient iteration over grid node neighbors
   - follow periodic boundary conditions (if any)
