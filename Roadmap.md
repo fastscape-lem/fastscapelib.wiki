@@ -30,6 +30,9 @@ Fastscapelib would have built-in support for various model grids:
 
 All grids would provide a common interface / abstraction for:
 
+- setting/getting status at nodes (e.g., core, fixed-value, fixed-gradient, periodic, etc.)
+  - useful so that processes can properly handle domain boundary conditions
+  - additionally, some grids may have specific methods for convenience (e.g., set border status for 2-d raster grid) 
 - very efficient iteration over grid node neighbors
   - follow periodic boundary conditions (if any)
   - additional options possible for some cases, e.g., raster-grid connectivity (i.e., 4 vs. 8 neighbors)
@@ -78,7 +81,12 @@ Those processes take some input topography, some parameters, a time step duratio
 
 Fastscapelib should provide a consistent API or framework for implementing it (either class-based or function-based).
 
-Fastscapelib should also provide some abstraction layers for processes that reuse very similar numerical schemes (e.g., channel erosion/transport using the modified SPL and marine transport/deposition).
+Fastscapelib should also provide some internal abstraction layers for processes that reuse very similar numerical schemes (e.g., channel erosion/transport using the modified SPL and marine transport/deposition). This would make easier the addition of numerical scheme variant like the one proposed by [Hergarten, 2020](https://esurf.copernicus.org/preprints/esurf-2020-39/).
+
+One given process may have multiple implementations:
+
+- explicit vs implicit scheme
+- a numerical scheme that is optimal for one kind of grid may not be optimal (or even applicable) to another grid (e.g., 2-d diffusion using ADI scheme cannnot be used on irregular grids)
 
 See https://github.com/fastscape-lem/fastscapelib/wiki/Design-notes:-erosion-processes
 
