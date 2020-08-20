@@ -88,7 +88,9 @@ One given process may have multiple implementations:
 - explicit vs implicit scheme
 - a numerical scheme that is optimal for one kind of grid may not be optimal (or even applicable) to another grid (e.g., 2-d diffusion using ADI scheme cannnot be used on irregular grids)
 
-See https://github.com/fastscape-lem/fastscapelib/wiki/Design-notes:-erosion-processes
+Choosing one implementation over another could be implicit (given the grid) or explicit (selectors).
+
+See https://github.com/fastscape-lem/fastscapelib/wiki/Design-notes:-erosion-processes (WIP!)
 
 ## Public API, bindings
 
