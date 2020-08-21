@@ -59,7 +59,8 @@ Interface / abstraction for:
   - sink/pit ids 
 - graph traversal iterators
    - DFS or BFS
-   - from outlets in the upstream direction
+   - traverse the whole graph in upstream (outlet -> ridge nodes) or downstream (ridge nodes -> outlets) direction
+     - we would benefit from a cached stack as this operation could be repeated many times in erosion solvers
    - from one given node in the upstream or downstream direction
 - flow accumulation (i.e., accumulate any quantity given on grid nodes -- grid cell area, rainfall, runoff, sediment mass, etc. -- from upstream to downstream)
 
